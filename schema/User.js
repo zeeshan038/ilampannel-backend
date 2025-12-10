@@ -8,13 +8,17 @@ module.exports.signupSchema = (payload) => {
       "string.empty": "Name is required.",
       "any.required": "Name is a mandatory field.",
     }),
+    instituteName: Joi.string().messages({
+      "string.empty": "Institute name is required.",
+      "any.required": "Institute name is a mandatory field.",
+    }),
     email: Joi.string().email().required().messages({
       "string.email": "Please provide a valid email address.",
       "string.empty": "Email is required.",
       "any.required": "Email is a mandatory field.",
     }),
-    profileImg: Joi.string().uri().messages({
-      "string.uri": "Profile image must be a valid URL.",
+    institutePicture: Joi.string().uri().messages({
+      "string.uri": "Institute picture must be a valid URL.",
     }),
     password: Joi.string().min(6).max(200).required().messages({
       "string.min": "Password must be at least 6 characters long.",
@@ -22,14 +26,10 @@ module.exports.signupSchema = (payload) => {
       "string.empty": "Password is required.",
       "any.required": "Password is a mandatory field.",
     }),
-    confirmPassword: Joi.string()
-      .valid(Joi.ref("password"))
-      .required()
-      .messages({
-        "any.only": "Passwords do not match.",
-        "string.empty": "Confirm password is required.",
-        "any.required": "Confirm password is a mandatory field.",
-      }),
+    role: Joi.string().valid("admin", "teacher", "student").messages({
+      "string.empty": "Role is required.",
+      "any.required": "Role is a mandatory field.",
+    }),
   }).unknown(false);
 
   const result = schema.validate(payload);
@@ -62,13 +62,17 @@ module.exports.userSchema = async (payload) => {
       "string.empty": "Name is required.",
       "any.required": "Name is a mandatory field.",
     }),
+    instituteName: Joi.string().required().messages({
+      "string.empty": "Institute name is required.",
+      "any.required": "Institute name is a mandatory field.",
+    }),
     email: Joi.string().email().required().messages({
       "string.email": "Please provide a valid email address.",
       "string.empty": "Email is required.",
       "any.required": "Email is a mandatory field.",
     }),
-    profileImage: Joi.string().uri().messages({
-      "string.uri": "Profile image must be a valid URL.",
+    institutePicture: Joi.string().uri().messages({
+      "string.uri": "Institute picture must be a valid URL.",
     }),
   }).unknown(false);
 

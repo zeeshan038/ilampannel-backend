@@ -2,9 +2,9 @@
 const jwt = require("jsonwebtoken");
 
 //Model
-const userModel = require("../models/User");
+const userModel = require("../models/admin");
 
-module.exports = async (req, res, next) => {
+module.exports.verifyUser = async (req, res, next) => {
   let token;
   if (
     req.headers.authorization &&
