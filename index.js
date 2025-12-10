@@ -12,7 +12,7 @@ connectDb();
 
 //Middleware
 app.use(cors({
-  origin: "http://localhost:5173",
+  origin: ["http://localhost:5173", "https://ilam-pannel-frontend.vercel.app/"],
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   credentials: true,
 }));
@@ -23,7 +23,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Routes
-app.use("/api",apiRoutes);
+app.use("/api", apiRoutes);
 
 // Start server
 const PORT = process.env.PORT || 5000;
